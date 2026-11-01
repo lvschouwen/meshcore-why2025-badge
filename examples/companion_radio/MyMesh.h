@@ -176,6 +176,9 @@ protected:
   }
 
 public:
+  // why2025-badge: begin() found an identity file it could not read and kept it (no new identity, nothing saved)
+  bool identityUnreadable() const { return identity_unreadable; }
+
 #if ENV_INCLUDE_GPS == 1
   void applyGpsPrefs() {
     if (_prefs.gps_interval > 0 &&
@@ -192,6 +195,7 @@ public:
   bool hasPendingWork() const;
 
 private:
+  bool identity_unreadable = false;
   void writeOKFrame();
   void writeErrFrame(uint8_t err_code);
   void writeDisabledFrame();
